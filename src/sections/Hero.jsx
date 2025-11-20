@@ -58,7 +58,7 @@ const Hero = () => {
                         <Button
                         className="md:w-80 md:h-16 w-60 h-12"
                         id="button"
-                        text="See my Work"
+                        text="See my Resume"
                         onClick={() => {
                             window.open("/Muhammad_Ali_Joya.pdf", "_blank");
                         }}

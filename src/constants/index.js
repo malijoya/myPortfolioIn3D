@@ -113,6 +113,7 @@ const techStackIcons = [
     name: "React Developer",
     modelPath: "/models/react_logo-transformed.glb",
     scale: 1,
+    targetSize: 1.4,
     rotation: [0, 0, 0],
   },
   // {
@@ -124,25 +125,29 @@ const techStackIcons = [
     {
         name: "Android Developer",
         modelPath: "/models/kotlin.glb",
-        scale: 0.065,
+        scale: 1,
+        targetSize: 1.3,
         rotation: [0, 0, 0],
     },
   {
     name: "Backend Developer",
     modelPath: "/models/node-transformed.glb",
-    scale: 5,
+    scale: 1,
+    targetSize: 1.6,
     rotation: [0, -Math.PI / 2, 0],
   },
   {
     name: "Interactive Developer",
     modelPath: "/models/three.js-transformed.glb",
-    scale: 0.05,
+    scale: 1,
+    targetSize: 1.4,
     rotation: [0, 0, 0],
   },
   {
     name: "Project Manager",
     modelPath: "/models/git-svg-transformed.glb",
-    scale: 0.05,
+    scale: 1,
+    targetSize: 1.35,
     rotation: [0, -Math.PI / 4, 0],
   },
 ];

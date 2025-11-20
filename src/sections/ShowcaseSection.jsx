@@ -45,30 +45,36 @@ const ShowcaseSection = () => {
                     {/*LEFT*/}
                     <div className="first-project-wrapper" ref={project1Ref}>
                         <div className="image-wrapper">
-                            <img src="/images/project1.png" alt="Ride" />
+                            <a
+                                href="https://puter.com/app/aj-ai-resume-analyzer-1"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Open AI-driven Resume Analyzer project"
+                                className="block h-full"
+                            >
+                                <img className="rounded-2xl" src="/images/project1.png" alt="Ride" />
+                            </a>
                         </div>
                         <div className="text-content">
-                            <h2>On-Demand Rides Made Simple with a Powerful, User-Friendly
-                            App called Ride</h2>
+                            <h2>Effortless Recruiting with an AI-Driven Resume Analyzer Built Using React and Puter.js</h2>
                             <p className="text-white-50 md:text-xl">
-                                An App Built with React Native, Expo, & TailwindCSS for a fast, User-Friendly experience.
-                            </p>
+                                AI-powered Resume Analyzer with React, React Router, and Puter.js! </p>
                         </div>
                     </div>
                     {/*RIGHT*/}
                     <div className="project-list-wrapper overflow-hidden">
-                        <div className="project" ref={project2Ref}>
+                        <div className="project flex flex-col items-center text-center" ref={project2Ref}>
                             <div className="image-wrapper bg-[#FFEFDB">
                                 <img src="/images/project2.png" alt="Library Management Platform" />
                             </div>
-                            <h2>Library Management Platform</h2>
+                            <h2 className="padding-x w-full">Library Management Platform</h2>
                         </div>
 
-                        <div className="project" ref={project3Ref}>
+                        <div className="project flex flex-col items-center text-center" ref={project3Ref}>
                             <div className="image-wrapper bg-[#FFE7EB">
                                 <img src="/images/project3.png" alt="YC Directory" />
                             </div>
-                            <h2>YC Directory - A Startup Showcase App</h2>
+                            <h2 className="padding-x w-full">YC Directory - A Startup Showcase App</h2>
                         </div>
 
                     </div>

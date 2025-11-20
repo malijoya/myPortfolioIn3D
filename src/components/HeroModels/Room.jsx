@@ -1,53 +1,62 @@
-import React, { useRef } from "react";
-import { useGLTF, useTexture } from "@react-three/drei";
+import React, {useMemo, useRef} from "react";
+import {useGLTF, useTexture} from "@react-three/drei";
 import { EffectComposer, SelectiveBloom } from "@react-three/postprocessing";
 import { BlendFunction } from "postprocessing";
 import * as THREE from "three";
+import {useThree} from "@react-three/fiber";
 
 export function Room(props) {
     const { nodes, materials } = useGLTF("/models/optimized-room.glb");
     const screensRef = useRef();
     const matcapTexture = useTexture("/images/textures/mat1.png");
+    const { size } = useThree();
+    const enableBloom = size.width > 768;
 
-    const curtainMaterial = new THREE.MeshPhongMaterial({
-        color: "#d90429",
-    });
-
-    const bodyMaterial = new THREE.MeshPhongMaterial({
-        map: matcapTexture,
-    });
-
-    const tableMaterial = new THREE.MeshPhongMaterial({
-        color: "#582f0e",
-    });
-
-    const radiatorMaterial = new THREE.MeshPhongMaterial({
-        color: "#fff",
-    });
-
-    const compMaterial = new THREE.MeshStandardMaterial({
-        color: "#fff",
-    });
-
-    const pillowMaterial = new THREE.MeshPhongMaterial({
-        color: "#8338ec",
-    });
-
-    const chairMaterial = new THREE.MeshPhongMaterial({
-        color: "#000",
-    });
+    const {
+        curtainMaterial,
+        bodyMaterial,
+        tableMaterial,
+        radiatorMaterial,
+        compMaterial,
+        pillowMaterial,
+        chairMaterial,
+    } = useMemo(() => ({
+        curtainMaterial: new THREE.MeshPhongMaterial({
+            color: "#d90429",
+        }),
+        bodyMaterial: new THREE.MeshPhongMaterial({
+            map: matcapTexture,
+        }),
+        tableMaterial: new THREE.MeshPhongMaterial({
+            color: "#582f0e",
+        }),
+        radiatorMaterial: new THREE.MeshPhongMaterial({
+            color: "#fff",
+        }),
+        compMaterial: new THREE.MeshStandardMaterial({
+            color: "#fff",
+        }),
+        pillowMaterial: new THREE.MeshPhongMaterial({
+            color: "#8338ec",
+        }),
+        chairMaterial: new THREE.MeshPhongMaterial({
+            color: "#000",
+        }),
+    }), [matcapTexture]);
 
     return (
         <group {...props} dispose={null}>
-            <EffectComposer>
-                <SelectiveBloom
-                    selection={screensRef}
-                    intensity={1} // Strength of the bloom
-                    luminanceThreshold={0.2} // Minimum luminance needed
-                    luminanceSmoothing={0.9} // Smooth transition
-                    blendFunction={BlendFunction.ADD} // How it blends
-                />
-            </EffectComposer>
+            {enableBloom && (
+                <EffectComposer multisampling={0}>
+                    <SelectiveBloom
+                        selection={screensRef}
+                        intensity={0.7}
+                        luminanceThreshold={0.3}
+                        luminanceSmoothing={0.75}
+                        blendFunction={BlendFunction.SCREEN}
+                    />
+                </EffectComposer>
+            )}
             <mesh
                 geometry={nodes._________6_blinn1_0.geometry}
                 material={curtainMaterial}

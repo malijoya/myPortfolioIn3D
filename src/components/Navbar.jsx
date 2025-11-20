@@ -7,10 +7,12 @@ const Navbar = () => {
     useEffect(() => {
         const handleScroll = () => {
             const isScrolled = window.scrollY > 10;
-            setScrolled(isScrolled);
-        }
+            setScrolled((prev) => (prev === isScrolled ? prev : isScrolled));
+        };
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, {passive: true});
+        handleScroll();
+
         return () => window.removeEventListener('scroll', handleScroll);
     }, [])
 
